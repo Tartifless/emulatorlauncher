@@ -682,10 +682,6 @@
     "biosFiles": [
       {
         "md5": "",
-        "file": "bios/ar_bios.zip"
-      },
-      {
-        "md5": "",
         "file": "bios/mame/hash/arcadia.xml"
       }
     ]
