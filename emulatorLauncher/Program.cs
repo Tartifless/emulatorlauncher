@@ -1361,7 +1361,7 @@ namespace EmulatorLauncher
         private static readonly HashSet<string> _arcadeStickSystems = new HashSet<string>(StringComparer.InvariantCultureIgnoreCase)
         {
             "arcade", "atomiswave", "cave", "chihiro", "cps1", "cps2", "cps3", "daphne", "dice", "fbneo", "gaelco", "hbmame", "hikaru", "lindbergh", "mame", "model1", "model2", "model3",
-            "namco2x6", "namco3xx", "naomi", "naomi2", "neogeo", "neogeo64", "psxarcade", "segastv", "singe", "teknoparrot", "triforce", "zinc"
+            "namco2x6", "namco3xx", "naomi", "naomi2", "neogeo", "neogeo64", "psxarcade", "segastv", "singe", "system32", "teknoparrot", "triforce", "zinc"
         };
 
         /// <summary>

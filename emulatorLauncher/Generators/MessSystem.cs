@@ -355,7 +355,6 @@ namespace EmulatorLauncher
             new MessSystem("pegasus"      ,"pegasusm"     , "rom1"  ),      // Amber Pegasus (memory expansion)
             new MessSystem("studio2"      ,"studio2"       , "cart"  ){ UseFileNameWithoutExtension = true },     // RCA Studio II
 
-            // NOT IN RETROBAT
             new MessSystem("x1"           ,"x1" , new MessRomType[] 
                     { 
                         new MessRomType("cart", new string[] { "bin", "rom" } ), 
@@ -544,6 +543,7 @@ namespace EmulatorLauncher
             new MessSystem("model1"       ,"%romname%",""      ),
             new MessSystem("model2"       ,"%romname%",""      ),
             new MessSystem("model3"       ,"%romname%",""      ),
+            new MessSystem("system32"     ,"%romname%",""      ),
             new MessSystem("zinc"         ,"%romname%",""      ),
             new MessSystem("psxarcade"    ,"%romname%",""      ),
             new MessSystem("hbmame"       ,"hbmame"   ,""      ),
