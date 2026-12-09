@@ -1212,11 +1212,13 @@
       },
       {
         "md5": "",
-        "file": "bios/crvision.zip"
+        "file": "bios/crvision.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/crvision.xml"
+        "file": "bios/mame/hash/crvision.xml",
+        "optional": true
       }
     ]
   },
@@ -3231,10 +3233,6 @@
       {
         "md5": "",
         "file": "bios/mame/hash/vsmilem_cart.xml"
-      },
-      {
-        "md5": "",
-        "file": "bios/mame/hash/vsmileb_cart.xml"
       }
     ]
   },

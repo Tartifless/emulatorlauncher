@@ -1265,9 +1265,9 @@ namespace EmulatorLauncher
             { InputKey.left,                "Left" },
             { InputKey.right,               "Right"},
             { InputKey.y,                   "CCW" },
-            { InputKey.a,                   "CW" },
+            { InputKey.b,                   "CW" },
             { InputKey.x,                   "Pull" },
-            { InputKey.b,                   "Push" }
+            { InputKey.a,                   "Push" }
         };
 
         private static readonly InputKeyMapping colecoMapping = new InputKeyMapping()
