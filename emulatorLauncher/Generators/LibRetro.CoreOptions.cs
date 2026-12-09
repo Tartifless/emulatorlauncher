@@ -6307,7 +6307,6 @@ namespace EmulatorLauncher.Libretro
             if (core != "sameduck")
                 return;
 
-            BindFeature(coreSettings, "sameduck_color_correction_mode", "sameduck_colorcorrect", "emulate hardware");
             BindBoolFeature(coreSettings, "sameduck_rumble", "sameduck_rumble", "never", "all games");
         }
 
