@@ -836,9 +836,9 @@ namespace EmulatorLauncher
                         if (romMedia == "bbc_cass")
                         {
                             if (commandElement.Attribute("value").Value == "Load with *RUN")
-                                command = "*tape\\*RUN\\n";
+                                command = "*TAPE\\n*RUN\\n";
                         }
-                        else if (romMedia == "bbc_cass")
+                        else if (romMedia == "atom_cass")
                         {
                             if (commandElement.Attribute("value").Value.StartsWith("Load with"))
                             {
@@ -849,7 +849,10 @@ namespace EmulatorLauncher
                         else if (romMedia == "atom_flop")
                         {
                             if (commandElement.Attribute("value").Value.StartsWith("Load with *RUN"))
+                            {
                                 command = "*DOS\\n*DIR\\n" + commandElement.Attribute("value").Value.Substring(10) + "\\n";
+                                command = command.Replace("\"", "\\\"");
+                            }
                         }
                         else if (romMedia == "atom_rom")
                         {

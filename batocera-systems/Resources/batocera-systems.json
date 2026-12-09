@@ -701,6 +701,16 @@
       {
         "md5": "",
         "file": "bios/mame/hash/archimedes.xml"
+      },
+      {
+        "md5": "",
+        "file": "bios/aa5000.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/aa3010.zip",
+        "optional": true
       }
     ]
   },
@@ -862,27 +872,33 @@
       },
       {
         "md5": "",
-        "file": "bios/bbc_tube_80186.zip"
+        "file": "bios/bbc_tube_80186.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/bbcm.zip"
+        "file": "bios/bbcm.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/bbcmc.zip"
+        "file": "bios/bbcmc.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/bbc_bitstik1.zip"
+        "file": "bios/bbc_bitstik1.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/bbc_bitstik2.zip"
+        "file": "bios/bbc_bitstik2.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/mame/samples/bbc.zip"
+        "file": "bios/mame/samples/bbc.zip",
+        "optional": true
       },
       {
         "md5": "",
@@ -1846,15 +1862,18 @@
     "biosFiles": [
       {
         "md5": "",
-        "file": "bios/lynx48k.zip"
+        "file": "bios/lynx48k.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/lynx96k.zip"
+        "file": "bios/lynx96k.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/lynx128k.zip"
+        "file": "bios/lynx128k.zip",
+        "optional": true
       },
       {
         "md5": "",
@@ -2450,6 +2469,41 @@
       {
         "md5": "64a95a4a884cf4cc15a566b856603193",
         "file": "bios/eka2l1/data/roms/NEM-4/SYM.ROM"
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RH-29/SYM.ROM",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RM-84/SYM.ROM",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RM-320/SYM.ROM",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RM-409/SYM.ROM",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RM-588/SYM.ROM",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RAE-6/SYM.ROM",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RM-707/SYM.ROM",
+        "optional": true
       }
     ]
   },
