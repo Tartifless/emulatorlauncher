@@ -617,8 +617,13 @@ namespace EmulatorLauncher
                                 }
                                 else
                                 {
+                                    // Sinden: no gun button sends the Test / Service keys with the RetroBat configuration
+                                    bool sindenDefault = iGun.Type == RawLighGunType.SindenLightgun
+                                        && !Program.SystemConfig.isOptSet("tp_gunkeyboard")
+                                        && Program.SystemConfig["sindenJoyMode"] != "none";
+
                                     bool ts_nogun = false;
-                                    if (st_kb && (button.Key.ToLowerInvariant().Contains("service") || button.Key.ToLowerInvariant().Contains("test")))
+                                    if ((st_kb || sindenDefault) && (button.Key.ToLowerInvariant().Contains("service") || button.Key.ToLowerInvariant().Contains("test")))
                                         ts_nogun = true;
 
                                     // Find keyboard associated to lightgun
@@ -628,7 +633,8 @@ namespace EmulatorLauncher
                                     if (_orgKeyboard != null && (useKb || ts_nogun))
                                     {
                                         keyboard = _orgKeyboard;
-                                        kbName = keyboard.Name;
+                                        // PS/2 keyboards have no HID product name
+                                        kbName = string.IsNullOrEmpty(keyboard.Name) ? keyboard.FriendlyName : keyboard.Name;
                                         kbSuffix = keyboard.Manufacturer;
                                     }
                                     else
