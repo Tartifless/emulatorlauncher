@@ -6387,6 +6387,9 @@ namespace EmulatorLauncher.Libretro
             }
 
             SetupLightGuns(retroarchConfig, "1", core);
+
+            if (Sm2UsesLeftStick(biosDb, Path.GetFileNameWithoutExtension(SystemConfig["rom"])))
+                SetupWheels(retroarchConfig, "1", "1", core);
         }
 
         // True if the game (or its parent) has an analog control in the SM2 database, except the baseball bat (right stick)
@@ -6638,6 +6641,9 @@ namespace EmulatorLauncher.Libretro
             BindFeature(coreSettings, "supermodel_crosshairs", "supermodel_crosshairs", "0");
 
             SetupLightGuns(retroarchConfig, device, core);
+
+            if (inputs != null && inputs.Contains("vehicle"))
+                SetupWheels(retroarchConfig, device, device, core);
         }
 
         // Games.xml of the Supermodel core, null if missing

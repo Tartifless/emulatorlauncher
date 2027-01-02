@@ -32,24 +32,37 @@ namespace EmulatorLauncher.Libretro
 
             foreach (var wheel in usableWheels)
             {
+                // XInput wheels are standard gamepads (steering = left stick, pedals = triggers): keep the controller mapping
+                var ctrl = this.Controllers.FirstOrDefault(c => !c.IsKeyboard && c.DeviceIndex == wheel.ControllerIndex);
+                if (ctrl != null && ctrl.IsXInputDevice)
+                {
+                    SimpleLogger.Instance.Info("[WHEELS] " + wheel.Name + " is an XInput device, the controller mapping is used.");
+                    continue;
+                }
+
                 string wheeltype = wheel.Type.ToString();
                 SimpleLogger.Instance.Info("[WHEELS] Looking for mapping for " + wheeltype);
 
                 Dictionary<string, string> wheelbuttonMap = new Dictionary<string, string>();
 
-                // User file first (libretro_<core>_wheels.yml in user\inputmapping)
-                string coreWheelMapping = Wheel.GetMappingFile("libretro_" + core + "_wheels.yml");
-
-                if (coreWheelMapping == null)
+                // Mapping of the core first, then the default one (user\inputmapping before the RetroBat files)
+                YmlContainer wheelMapping = null;
+                foreach (string fileName in new string[] { "libretro_" + core + "_wheels.yml", "libretro_default_wheels.yml" })
                 {
-                    SimpleLogger.Instance.Info("[WHEELS] No wheel mapping file found for core libretro_" + core);
-                    continue;
-                }
+                    string mappingFile = Wheel.GetMappingFile(fileName);
+                    if (mappingFile == null)
+                        continue;
 
-                var ymlFile = YmlFile.Load(coreWheelMapping);
-                var wheelMapping = ymlFile.Elements
+                    wheelMapping = YmlFile.Load(mappingFile).Elements
                                           .OfType<YmlContainer>()
                                           .FirstOrDefault(c => c.Name == wheeltype);
+
+                    if (wheelMapping != null)
+                    {
+                        SimpleLogger.Instance.Info("[WHEELS] Mapping for " + wheeltype + " found in " + mappingFile);
+                        break;
+                    }
+                }
 
                 if (wheelMapping == null)
                 {
@@ -82,6 +95,9 @@ namespace EmulatorLauncher.Libretro
                 SimpleLogger.Instance.Info("[WHEELS] No mapping found for any wheel in yml files for the core " + core);
                 return;
             }
+
+            // The wheel mapping is fixed: no RetroBat remap (game, system or layout) on top of it
+            _noCoreRemap = true;
 
             // Clean up unused mapping after last wheel used
             for (int i = 1; i < 17; i++)
@@ -121,15 +137,22 @@ namespace EmulatorLauncher.Libretro
             {
                 if (inputDriver == "sdl2" && wheel.SDLIndex > -1)
                     retroarchConfig[string.Format("input_player{0}_joypad_index", playerIndex)] = wheel.SDLIndex.ToString();
-                else if (inputDriver == "dinput" && wheel.DinputIndex > -1)
+                else if ((inputDriver == "dinput" || inputDriver == "xinput") && wheel.DinputIndex > -1)
                     retroarchConfig[string.Format("input_player{0}_joypad_index", playerIndex)] = wheel.DinputIndex.ToString();
-                else if (inputDriver == "xinput" && wheel.XInputIndex > -1)
-                    retroarchConfig[string.Format("input_player{0}_joypad_index", playerIndex)] = wheel.XInputIndex.ToString();
 
                 if (SystemConfig.getOptBoolean("wheel_use_standard_gamepad"))
                     retroarchConfig["input_libretro_device_p" + playerIndex] = standardDeviceType;
                 else
                     retroarchConfig["input_libretro_device_p" + playerIndex] = wheelDeviceType;
+
+                // Steering must not also press the D-pad
+                retroarchConfig["input_player" + playerIndex + "_analog_dpad_mode"] = "0";
+
+                // The xinput driver of RetroArch reads non XInput devices with DirectInput
+                int[] sdlAxes = null;
+                var wheelCtrl = this.Controllers.FirstOrDefault(c => !c.IsKeyboard && c.DeviceIndex == wheel.ControllerIndex);
+                if (wheelCtrl != null && (inputDriver == "dinput" || inputDriver == "xinput"))
+                    sdlAxes = Wheel.GetSdlAxisIndexes(wheelCtrl);
 
                 foreach (var buttonmap in wheel.ButtonMapping)
                 {
@@ -140,7 +163,7 @@ namespace EmulatorLauncher.Libretro
                         string value = buttonmap.Value;
                         string key = buttonmap.Key;
                         if (value.StartsWith("+") || value.StartsWith("-"))
-                            retroarchConfig["input_player" + playerIndex + "_" + key + "_axis"] = value;
+                            retroarchConfig["input_player" + playerIndex + "_" + key + "_axis"] = sdlAxes == null ? value : GetDinputAxis(value, sdlAxes);
                         else
                             retroarchConfig["input_player" + playerIndex + "_" + key + "_btn"] = value;
                     }
@@ -148,6 +171,21 @@ namespace EmulatorLauncher.Libretro
 
                 playerIndex++;
             }
+        }
+
+        /// <summary>
+        /// Converts an SDL axis (numbered without gap) to the fixed RetroArch dinput axis: X, Y, Z, Rx, Ry, Rz, Slider 1, Slider 2
+        /// </summary>
+        private static string GetDinputAxis(string value, int[] sdlAxes)
+        {
+            int slot = System.Array.IndexOf(sdlAxes, value.Substring(1).ToInteger());
+            if (slot < 0)
+            {
+                SimpleLogger.Instance.Warning("[WHEELS] Axis " + value + " not found on the wheel.");
+                return "nul";
+            }
+
+            return value.Substring(0, 1) + slot;
         }
 
         private readonly List<string> RAButtons = new List<string>()
